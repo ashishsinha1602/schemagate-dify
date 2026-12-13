@@ -1,0 +1,58 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - database: PostgreSQL
+            run: -p 5432:5432 -e POSTGRES_PASSWORD=Test-pass-1 postgres:17
+            variable: PG_URL
+            url: postgresql://postgres:Test-pass-1@127.0.0.1:5432/postgres
+          - database: MySQL
+            run: -p 3306:3306 -e MYSQL_ROOT_PASSWORD=Test-pass-1 -e MYSQL_DATABASE=test mysql:8.4
+            variable: MYSQL_URL
+            url: mysql+pymysql://root:Test-pass-1@127.0.0.1:3306/test
+          - database: MariaDB
+            run: -p 3306:3306 -e MARIADB_ROOT_PASSWORD=Test-pass-1 -e MARIADB_DATABASE=test mariadb:11.4
+            variable: MARIADB_URL
+            url: mysql+pymysql://root:Test-pass-1@127.0.0.1:3306/test
+          - database: SQL Server
+            run: -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=Test-pass-1 mcr.microsoft.com/mssql/server:2022-latest
+            variable: MSSQL_URL
+            url: mssql+pymssql://sa:Test-pass-1@127.0.0.1:1433/tempdb
+          - database: Oracle
+            run: -p 1521:1521 -e ORACLE_PASSWORD=Test-pass-1 -e APP_USER=test -e APP_USER_PASSWORD=Test-pass-1 gvenzl/oracle-free:23-slim-faststart
+            variable: ORACLE_URL
+            url: oracle+oracledb://test:Test-pass-1@127.0.0.1:1521/?service_name=FREEPDB1
+    name: ${{ matrix.database }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start the database
+        run: docker run -d --name db ${{ matrix.run }}
+      - run: pip install -r requirements.txt pytest
+      - name: Wait for the database
+        env:
+          URL: ${{ matrix.url }}
+        run: |
+          for i in $(seq 60); do
+            python -c "import os, sqlalchemy as s; s.create_engine(os.environ['URL']).connect()" 2>/dev/null && exit 0
+            sleep 3
+          done
+          docker logs db | tail -30; exit 1
+      - name: Test the package users install
+        run: |
+          python build.py
+          mkdir -p /tmp/installed/tests
+          unzip -q dist/*.difypkg -d /tmp/installed
+          cp tests/test_plugin.py /tmp/installed/tests/
+          ${{ matrix.variable }}='${{ matrix.url }}' python -m pytest /tmp/installed/tests -v

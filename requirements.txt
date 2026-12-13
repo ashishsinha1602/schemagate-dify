@@ -1,0 +1,7 @@
+dify-plugin==0.11.1
+schemagate==1.26.1
+sqlglot>=30,<31
+psycopg[binary]>=3.2,<4
+pymysql>=1.1,<2
+oracledb>=3,<5
+pymssql>=2.3,<3

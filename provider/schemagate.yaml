@@ -1,0 +1,55 @@
+identity:
+  author: ashishsinha1602
+  name: schemagate
+  label:
+    en_US: schemagate
+    zh_Hans: schemagate
+  description:
+    en_US: Give the AI only the tables a question needs and the user may read, then run one read-only query.
+    zh_Hans: 只向 AI 提供问题所需且用户有权读取的表，然后运行一条只读查询。
+  icon: icon.png
+  tags:
+    - utilities
+credentials_for_provider:
+  database_url:
+    type: secret-input
+    required: true
+    label:
+      en_US: Database URL
+      zh_Hans: 数据库 URL
+    placeholder:
+      en_US: postgresql://user:password@host:5432/database
+      zh_Hans: postgresql://user:password@host:5432/database
+    help:
+      en_US: "PostgreSQL, MySQL, MariaDB, SQL Server or Oracle. Use a read-only database user. Type demo to try a small sample database."
+      zh_Hans: "支持 PostgreSQL、MySQL、MariaDB、SQL Server 和 Oracle。请使用只读数据库用户。输入 demo 可试用内置示例数据库。"
+  schemas:
+    type: text-input
+    required: false
+    label:
+      en_US: Schemas
+      zh_Hans: 模式（Schema）
+    placeholder:
+      en_US: sales, finance
+      zh_Hans: sales, finance
+    help:
+      en_US: Schemas to use, separated by commas. Leave empty for the default schema.
+      zh_Hans: 要使用的模式，用逗号分隔。留空则使用默认模式。
+  restricted:
+    type: text-input
+    required: false
+    label:
+      en_US: Restricted tables and columns
+      zh_Hans: 受限的表和列
+    placeholder:
+      en_US: "salaries: payroll; employees.ssn: hr, payroll"
+      zh_Hans: "salaries: payroll; employees.ssn: hr, payroll"
+    help:
+      en_US: "Who may read a table or column, written as name: role, role. Separate entries with a semicolon. Everything else is open to every user of the app."
+      zh_Hans: "谁可以读取某个表或列，格式为 名称: 角色, 角色。多个条目用分号分隔。其余内容对应用的所有用户开放。"
+tools:
+  - tools/select_tables.yaml
+  - tools/run_query.yaml
+extra:
+  python:
+    source: provider/schemagate.py

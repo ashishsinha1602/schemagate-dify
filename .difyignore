@@ -1,0 +1,10 @@
+.env
+.env.*
+.git/
+.github/
+.venv*/
+__pycache__/
+*.pyc
+*.difypkg
+tests/
+.pytest_cache/

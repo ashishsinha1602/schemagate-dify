@@ -1,0 +1,60 @@
+identity:
+  name: select_tables
+  author: ashishsinha1602
+  label:
+    en_US: Select tables
+    zh_Hans: 选择表
+description:
+  human:
+    en_US: Find the few tables a question needs, out of the ones this user may read.
+    zh_Hans: 在用户有权读取的表中，找出回答问题所需的少数几张表。
+  llm: Returns the SQL definitions of the few database tables needed to answer a question. Call this before writing SQL. Use only the tables and columns it returns.
+parameters:
+  - name: question
+    type: string
+    required: true
+    label:
+      en_US: Question
+      zh_Hans: 问题
+    human_description:
+      en_US: The user's question about the data.
+      zh_Hans: 用户关于数据的问题。
+    llm_description: The user's question about the data, in their own words.
+    form: llm
+  - name: roles
+    type: string
+    required: false
+    label:
+      en_US: User's roles
+      zh_Hans: 用户角色
+    human_description:
+      en_US: "Roles this app's user holds, separated by commas. Set by you, never by the AI. Leave empty to show only unrestricted tables."
+      zh_Hans: "应用用户拥有的角色，用逗号分隔。由您设置，AI 无法更改。留空则只显示未受限的表。"
+    form: form
+  - name: top_k
+    type: number
+    required: false
+    default: 6
+    min: 1
+    max: 30
+    label:
+      en_US: Tables to pick
+      zh_Hans: 选择的表数量
+    human_description:
+      en_US: How many tables to pick. Tables they join to are added on top.
+      zh_Hans: 要选择的表数量。与其关联的表会额外添加。
+    form: form
+output_schema:
+  type: object
+  properties:
+    tables:
+      type: array
+      items:
+        type: string
+      description: Names of the selected tables
+    table_count:
+      type: number
+      description: How many tables were selected
+extra:
+  python:
+    source: tools/select_tables.py

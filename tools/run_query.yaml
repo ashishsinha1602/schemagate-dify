@@ -1,0 +1,71 @@
+identity:
+  name: run_query
+  author: ashishsinha1602
+  label:
+    en_US: Run read-only query
+    zh_Hans: 运行只读查询
+description:
+  human:
+    en_US: Run one SELECT query. Writes, and tables or columns this user may not read, are refused.
+    zh_Hans: 运行一条 SELECT 查询。写入操作以及用户无权读取的表或列会被拒绝。
+  llm: Runs one read-only SQL SELECT and returns the rows as JSON. Use only tables and columns returned by select_tables. If it returns an error, correct the SQL and try again.
+parameters:
+  - name: sql
+    type: string
+    required: true
+    label:
+      en_US: SQL
+      zh_Hans: SQL
+    human_description:
+      en_US: One SELECT statement.
+      zh_Hans: 一条 SELECT 语句。
+    llm_description: One SQL SELECT statement in the database's own dialect.
+    form: llm
+  - name: roles
+    type: string
+    required: false
+    label:
+      en_US: User's roles
+      zh_Hans: 用户角色
+    human_description:
+      en_US: "Roles this app's user holds, separated by commas. Use the same value as in Select tables."
+      zh_Hans: "应用用户拥有的角色，用逗号分隔。请与“选择表”中的值保持一致。"
+    form: form
+  - name: max_rows
+    type: number
+    required: false
+    default: 50
+    min: 1
+    max: 500
+    label:
+      en_US: Most rows to return
+      zh_Hans: 最多返回行数
+    human_description:
+      en_US: The most rows to return, up to 500.
+      zh_Hans: 最多返回的行数，上限为 500。
+    form: form
+output_schema:
+  type: object
+  properties:
+    columns:
+      type: array
+      items:
+        type: string
+      description: Column names
+    rows:
+      type: array
+      items:
+        type: array
+      description: The rows, in the same order as the columns
+    row_count:
+      type: number
+      description: How many rows were returned
+    more_rows:
+      type: boolean
+      description: Whether the query had more rows than were returned
+    error:
+      type: string
+      description: Why the query was refused. Empty when it ran.
+extra:
+  python:
+    source: tools/run_query.py

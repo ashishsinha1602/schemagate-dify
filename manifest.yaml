@@ -1,0 +1,34 @@
+version: 0.1.0
+type: plugin
+author: ashishsinha1602
+name: schemagate
+repository: https://github.com/ashishsinha1602/schemagate-dify
+label:
+  en_US: schemagate
+  zh_Hans: schemagate
+description:
+  en_US: Ask questions of a large SQL database. Gives the AI only the tables a question needs and the user may read, then runs one read-only query.
+  zh_Hans: 用自然语言查询大型 SQL 数据库。只向 AI 提供问题所需且用户有权读取的表，然后运行一条只读查询。
+icon: icon.png
+tags:
+  - database
+  - security
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/schemagate.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.20.0
+created_at: 2026-12-12T00:00:00Z
+privacy: PRIVACY.md
+verified: false
