@@ -7,7 +7,7 @@ The plugin has two tools:
 - **Select tables** takes a question and returns the definitions of the few tables it needs, out of the ones this user may read.
 - **Run read-only query** runs one `SELECT` and returns the rows. Writes are refused, and so are tables and columns the user may not read.
 
-Choosing the tables runs inside the plugin and makes no model call.
+Choosing the tables runs inside the plugin and makes no model call. On x86-64 servers it uses schemagate-select, a compiled table-selection add-on from PyPI by the same author, which also runs inside the plugin and sends nothing anywhere. Elsewhere the open-source selection is used.
 
 Source code: https://github.com/ashishsinha1602/schemagate-dify
 

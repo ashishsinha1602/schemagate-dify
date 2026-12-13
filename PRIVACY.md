@@ -11,6 +11,7 @@
 
 - It does not send anything to the plugin's author or to any third party.
 - It does not call an AI model.
+- The compiled table-selection add-on (schemagate-select) runs inside the plugin. It receives only the names of tables and columns this user may read, and sends nothing anywhere.
 - It does not write your data, questions, SQL or settings to disk. The `demo` database is a temporary file that holds only made-up sample data.
 
 ## Where the data goes

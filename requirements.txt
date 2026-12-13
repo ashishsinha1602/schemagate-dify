@@ -1,5 +1,6 @@
 dify-plugin==0.11.1
 schemagate==1.26.1
+schemagate-select==0.4.4; platform_machine == "x86_64" or platform_machine == "AMD64"
 sqlglot>=30,<31
 psycopg[binary]>=3.2,<4
 pymysql>=1.1,<2
