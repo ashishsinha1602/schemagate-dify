@@ -2,7 +2,8 @@ version: 0.1.0
 type: plugin
 author: ashishsinha1602
 name: schemagate
-repository: https://github.com/ashishsinha1602/schemagate-dify
+repo: https://github.com/ashishsinha1602/schemagate-dify
+contact: support@schemagate.app
 label:
   en_US: schemagate
   zh_Hans: schemagate
