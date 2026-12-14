@@ -221,3 +221,12 @@ def test_demo(plugin):
 def test_nothing_secret_reaches_dify(plugin):
     assert PASSWORD not in "\n".join(plugin.raw)
     assert PASSWORD.encode() not in b"".join(plugin.errors)
+
+
+def test_compiled_selection_is_in_use():
+    """On x86-64 the compiled table selection must load; elsewhere the open-source one is used."""
+    import platform
+    if platform.machine() not in ("x86_64", "AMD64"):
+        pytest.skip("the compiled add-on is built for x86-64 only")
+    from schemagate.service import selector_from_env
+    assert "schemagate_select" in repr(selector_from_env())
