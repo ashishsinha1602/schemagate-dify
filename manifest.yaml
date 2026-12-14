@@ -12,8 +12,8 @@ description:
   zh_Hans: 用自然语言查询大型 SQL 数据库。只向 AI 提供问题所需且用户有权读取的表，然后运行一条只读查询。
 icon: icon.png
 tags:
-  - database
-  - security
+  - utilities
+  - business
 resource:
   memory: 268435456
   permission: {}
